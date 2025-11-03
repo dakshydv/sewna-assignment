@@ -27,6 +27,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* Fixed full-screen background so the image stays put while content scrolls over it */}
+        <div className="hero-bg fixed inset-0 -z-10" aria-hidden="true" />
+
         {children}
       </body>
     </html>
