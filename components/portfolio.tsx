@@ -9,7 +9,7 @@ type Product = {
   tagline: string;
   specialization: string;
   images: string[];
-  date: string;
+  date?: string;
 };
 
 type FormDataType = {
@@ -168,9 +168,15 @@ export function Portfolio({
     const sorted = [...filtered].sort((a, b) => {
       switch (sortBy) {
         case "date-desc":
-          return new Date(b.date).getTime() - new Date(a.date).getTime();
+          return (
+            (b.date ? new Date(b.date).getTime() : 0) -
+            (a.date ? new Date(a.date).getTime() : 0)
+          );
         case "date-asc":
-          return new Date(a.date).getTime() - new Date(b.date).getTime();
+          return (
+            (a.date ? new Date(a.date).getTime() : 0) -
+            (b.date ? new Date(b.date).getTime() : 0)
+          );
         case "name-asc":
           return a.name.localeCompare(b.name);
         case "name-desc":
@@ -417,11 +423,13 @@ export function Portfolio({
                     {product.tagline}
                   </p>
                   <p className="text-gray-400 text-xs mt-2">
-                    {new Date(product.date).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                    {product.date
+                      ? new Date(product.date).toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })
+                      : ""}
                   </p>
                 </div>
               </div>

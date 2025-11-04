@@ -1,8 +1,10 @@
 import { Portfolio } from "@/components/portfolio";
-import axios from "axios";
+import { prismaClient } from "@/lib/utils";
 
 export default async function PortfolioPage() {
-  const response = await axios.get<{ products: any[] }>("http://localhost:3000/api/product");
+  // Query the database directly from the server during SSR/prerender.
+  // Avoid making HTTP calls to localhost which are not available at build time.
+  const products = await prismaClient.products.findMany();
 
-  return <Portfolio savedProducts={response.data.products} />;
+  return <Portfolio savedProducts={products} />;
 }
