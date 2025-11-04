@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import { KeyPoints } from "@/components/KeyPoints";
 import { Testimonial } from "@/components/Testimonial";
 import { ClientPoints, DesignerPoints, Testimonials } from "@/lib/utils";
+import Link from "next/link";
 
 export default function SewnaLanding() {
   return (
@@ -53,7 +54,8 @@ export default function SewnaLanding() {
               </span>
             </button>
 
-            <button
+            <Link
+            href={"/portfolio"}
               type="button"
               // onClick={() => setActiveTab("client")}
               className="relative overflow-hidden rounded-full cursor-pointer transform transition-all duration-200 hover:scale-105 h-12 md:h-14 w-36 md:w-44 flex items-center justify-center px-3 py-2 bg-white/5 border border-white/10 text-white text-sm"
@@ -61,7 +63,7 @@ export default function SewnaLanding() {
               <span className="text-sm md:text-base font-normal leading-tight">
                 I need a designer
               </span>
-            </button>
+            </Link>
           </div>
 
           {/* Accent lines */}
@@ -227,7 +229,7 @@ export default function SewnaLanding() {
                 ))}
               </div>
 
-              <button className="mt-8 px-8 py-4 bg-black text-white rounded-full font-light tracking-wide hover:bg-gray-800 transition-colors duration-300 flex items-center group">
+              <Link href={"/portfolio"} className="mt-8 px-8 py-4 bg-black text-white rounded-full font-light tracking-wide hover:bg-gray-800 transition-colors duration-300 flex items-center group">
                 <span>Join as designer</span>
                 <svg
                   className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
@@ -242,7 +244,7 @@ export default function SewnaLanding() {
                     d="M17 8l4 4m0 0l-4 4m4-4H3"
                   />
                 </svg>
-              </button>
+              </Link>
             </div>
 
             {/* Right: Single Large Image */}
@@ -400,7 +402,7 @@ export default function SewnaLanding() {
               </svg>
             </button>
 
-            <button className="px-10 py-4 bg-transparent text-white rounded-full font-light tracking-wide border border-white hover:bg-white hover:text-black transition-colors duration-300 flex items-center group">
+            <Link href={"/portfolio"} className="px-10 py-4 bg-transparent text-white rounded-full font-light tracking-wide border border-white hover:bg-white hover:text-black transition-colors duration-300 flex items-center group">
               <span>Join as designer</span>
               <svg
                 className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
@@ -415,7 +417,7 @@ export default function SewnaLanding() {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -448,7 +450,7 @@ export default function SewnaLanding() {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="/portfolio"
                     className="text-sm text-gray-400 hover:text-white transition-colors font-light"
                   >
                     For Designers
